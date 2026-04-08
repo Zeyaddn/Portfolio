@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google"; // High-end professional font
+import "./globals.css";
+import CustomCursor from "../components/CustomCursor";
+import { Providers } from "@/components/Providers";
+import PageLoader from "../components/PageLoader";
+
+const jakarta = Plus_Jakarta_Sans({ 
+  subsets: ["latin"], 
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Zeyad Elassad | Advanced Front-End Engineer",
+  description: "Boutique digital experiences and high-performance engineering.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={jakarta.variable}>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+      </head>
+      <body className="antialiased">
+        <div className="noise-layer" />
+        <Providers>
+          <PageLoader />
+          <CustomCursor />
+          {children}
+        </Providers>
+      </body>
+    </html>
+  );
+}
