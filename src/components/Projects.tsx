@@ -3,294 +3,208 @@
 import React from 'react';
 import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
-import { ExternalLink, Code, Sparkles } from 'lucide-react';
+import { 
+  ExternalLink, Link as LinkIcon, Plus, CheckCircle2, 
+  Code2, Zap, Terminal, Palette, Globe, Cpu 
+} from 'lucide-react';
 
 const projectList = [
   {
-    title: "TravelSphere",
-    desc: "A futuristic travel exploration platform focusing on immersive visual storytelling and seamless UI transitions.",
-    tech: ["React", "CSS3", "Framer"],
-    link: "https://zeyaddn.github.io/TravelSphere/",
-    github: "https://github.com/zeyaddn/TravelSphere",
-    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800&h=500",
-    color: "#06b6d4"
-  },
-  {
-    title: "Saudi Courses",
-    desc: "Educational ecosystem for high-end course delivery. Features a dashboard with real-time analytics and adaptive UI.",
-    tech: ["Next.js", "Bootstrap", "Vercel"],
+    title: "Saudi Educational LXP",
+    category: "LMS / ED-TECH",
+    desc: "A high-performance interactive LMS for a leading Saudi university. Features SCORM 2004 compliance, dual dashboards, and RTL design for 200+ concurrent users.",
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=1200",
     link: "https://courses-sity.vercel.app/",
     github: "#",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=800&h=500",
-    color: "#8b5cf6"
+    color: "#10b981",
+    tech: [
+      { name: "Next.js", icon: <Zap size={14} /> },
+      { name: "TS", icon: <Terminal size={14} /> },
+      { name: "RTL", icon: <Globe size={14} /> }
+    ]
   },
   {
-    title: "Productive Suite",
-    desc: "A desktop-class web application for high-intensity task management and collaborative workflows.",
-    tech: ["TS", "GSAP", "Three.js"],
-    link: "#",
+    title: "FinTech Pro Dashboard",
+    category: "FINANCIAL SYSTEMS",
+    desc: "Professional financial portal with real-time balance tracking, global transfers, and virtual card management. Optimized for 100% reliability and smooth UX.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+    link: "https://fin-tech-money.vercel.app/",
     github: "#",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800&h=500",
-    color: "#3b82f6"
+    color: "#3b82f6",
+    tech: [
+      { name: "React", icon: <Code2 size={14} /> },
+      { name: "Framer", icon: <Cpu size={14} /> },
+      { name: "Tailwind", icon: <Palette size={14} /> }
+    ]
+  },
+  {
+    title: "Travel Sphere",
+    category: "CREATIVE EXPERIENCE",
+    desc: "A cinematic immersion into global travel discovery. Built with React core principles for ultra-smooth state management and visual fidelity.",
+    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=1200",
+    link: "https://zeyaddn.github.io/TravelSphere/",
+    github: "https://github.com/zeyaddn/TravelSphere",
+    color: "#06b6d4",
+    tech: [
+      { name: "React", icon: <Code2 size={14} /> },
+      { name: "GSAP", icon: <Cpu size={14} /> },
+      { name: "CSS3", icon: <Palette size={14} /> }
+    ]
   }
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="section container" style={{ overflow: 'hidden' }}>
-      
-      {/* Standardized Elite Header */}
-      <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-        <AnimatedSection type="reveal">
-          <div className="elite-section-badge">
-             <Sparkles size={14} style={{ display: 'inline', marginRight: '6px' }} /> HANDPICKED SELECTION
-          </div>
-        </AnimatedSection>
-        
-        <AnimatedSection type="reveal" delay={200}>
-          <h2 className="elite-section-title">
-            Featured <span className="text-gradient">Projects</span>
-          </h2>
-        </AnimatedSection>
-        
-        <AnimatedSection type="fade-up" delay={400}>
-          <p className="elite-section-subtitle">
-            A curation of high-impact digital solutions developed with 
-            <span className="text-white"> clinical precision</span> and creative flair.
-          </p>
-        </AnimatedSection>
-      </div>
-      
-      <div className="projects-grid-elite">
-        {projectList.map((project, i) => (
-          <AnimatedSection key={project.title} type="fade-up" delay={i * 100}>
-            <div className="glass project-card-elite">
-              <div className="card-media-elite">
-                <Image 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="project-img-elite"
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  priority={i === 0}
-                  style={{ objectFit: 'cover' }}
-                />
-                <div className="card-overlay-elite" />
-                <div className="media-tag-elite">{project.tech[0]}</div>
-              </div>
+    <section id="projects" className="section projects-compact bg-secondary">
+      <div className="container">
+        <div className="section-header-compact">
+           <span className="label-mini">SELECTED WORKS</span>
+           <h2 className="title-compact">Technical <span className="text-gradient">Portfolio.</span></h2>
+        </div>
 
-              <div className="card-body-elite">
-                <h3 className="card-title-elite">{project.title}</h3>
-                <p className="card-desc-elite">{project.desc}</p>
-                
-                <div className="tech-stack-elite">
-                  {project.tech.map(tech => (
-                    <span key={tech} className="tech-pill-elite">{tech}</span>
-                  ))}
-                </div>
+        <div className="compact-stack">
+          {projectList.map((project, i) => (
+            <AnimatedSection key={project.title} type="fade-up" delay={i * 100}>
+              <div className="c-card glass">
+                 {/* Compact Image */}
+                 <div className="c-visual">
+                     <Image 
+                       src={project.image} 
+                       alt={`Project Thumbnail: ${project.title}`} 
+                       fill 
+                       priority={i === 0}
+                       className="c-img"
+                       sizes="(max-width: 768px) 100vw, 320px"
+                     />
+                    <div className="c-overlay" />
+                 </div>
 
-                <div className="action-links-elite">
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-elite-link-main">
-                    Live Demo <ExternalLink size={16} />
-                  </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-elite-link-sec">
-                    Source <Code size={16} />
-                  </a>
-                </div>
+                 {/* Compact Content */}
+                 <div className="c-info">
+                    <div className="c-top">
+                       <span className="c-tag" style={{ color: project.color }}>{project.category}</span>
+                       <h3 className="c-title">{project.title}</h3>
+                       <p className="c-desc">{project.desc}</p>
+                    </div>
+
+                    <div className="c-bottom">
+                       <div className="tech-strip">
+                          {project.tech.map(t => (
+                            <div key={t.name} className="tech-pill">
+                               {t.icon}
+                               <span>{t.name}</span>
+                            </div>
+                          ))}
+                       </div>
+                       
+                       <div className="c-actions">
+                          <a href={project.link} className="c-btn primary-compact" target="_blank" rel="noopener noreferrer" aria-label={`View Live Demo of ${project.title}`}>
+                             DEMO <ExternalLink size={14} />
+                          </a>
+                          <a href={project.github} className="c-btn secondary-compact" aria-label={`View ${project.title} on GitHub`}>
+                             <LinkIcon size={14} />
+                          </a>
+                       </div>
+                    </div>
+                 </div>
               </div>
-              
-              <div className="card-glow-elite" style={{ background: project.color } as any} />
-            </div>
-          </AnimatedSection>
-        ))}
+            </AnimatedSection>
+          ))}
+        </div>
+
+        <div className="cta-footer-compact stagger">
+           <button className="btn-simple glass" aria-label="Request a custom project solution">
+              <Plus size={18} />
+              <span>REQUEST CUSTOM SOLUTION</span>
+           </button>
+        </div>
       </div>
 
       <style jsx>{`
-        .elite-section-badge {
-          display: inline-block;
-          padding: 8px 18px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 100px;
-          color: var(--accent-cyan);
-          font-size: 0.65rem;
-          font-weight: 800;
-          letter-spacing: 3px;
-          margin-bottom: 24px;
-          text-transform: uppercase;
-        }
+        .bg-secondary { background: var(--bg-secondary); }
+        .projects-compact { position: relative; padding: 100px 0; }
+        
+        .section-header-compact { margin-bottom: 60px; }
+        .label-mini { font-size: 0.65rem; font-weight: 900; letter-spacing: 4px; color: var(--accent); display: block; margin-bottom: 10px; }
+        .title-compact { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 950; color: var(--text); }
 
-        .elite-section-title {
-          font-size: clamp(2.5rem, 6vw, 4rem);
-          font-weight: 800;
-          letter-spacing: -2px;
-          color: #fff;
-          margin-bottom: 20px;
-          line-height: 1;
-        }
+        .compact-stack { display: flex; flex-direction: column; gap: 20px; }
 
-        .elite-section-subtitle {
-          color: var(--text-secondary);
-          font-size: 1.15rem;
-          max-width: 600px;
-          margin: 0 auto;
-          line-height: 1.6;
-          font-weight: 400;
-        }
-        .text-white { color: #fff; font-weight: 600; }
-
-        .projects-grid-elite {
+        .c-card {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 30px;
+          grid-template-columns: 320px 1fr;
+          height: 340px;
+          border-radius: 24px;
+          overflow: hidden;
+          transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          border: 1px solid var(--glass-border);
+        }
+        .c-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+          border-color: var(--accent);
         }
 
-        .project-card-elite {
-          border-radius: 35px;
-          overflow: hidden;
-          background: rgba(255, 255, 255, 0.015);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          height: 100%;
+        .c-visual { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+        .c-img { object-fit: cover; opacity: 0.8; transition: 1s; }
+        .c-card:hover .c-img { opacity: 1; transform: scale(1.04); }
+        .c-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(0,0,0,0.2)); }
+
+        .c-info {
+          padding: 40px;
           display: flex;
           flex-direction: column;
-          transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-          position: relative;
+          justify-content: space-between;
+          background: var(--card-bg);
+          border-left: 1px solid var(--glass-border);
         }
 
-        .card-media-elite {
-          aspect-ratio: 16/10;
-          position: relative;
-          overflow: hidden;
+        .c-tag { font-size: 0.6rem; font-weight: 850; letter-spacing: 2px; margin-bottom: 12px; display: block; }
+        .c-title { font-size: 1.8rem; font-weight: 950; color: var(--text); line-height: 1.1; margin-bottom: 15px; }
+        .c-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; max-width: 500px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .tech-strip { display: flex; gap: 12px; }
+        .tech-pill {
+          display: flex; align-items: center; gap: 6px;
+          padding: 6px 12px; border-radius: 100px;
+          background: var(--bg); border: 1px solid var(--glass-border);
+          font-size: 0.7rem; font-weight: 800; color: var(--text-secondary);
         }
 
-        .project-img-elite {
-          transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        .c-actions { 
+          display: flex; 
+          align-items: center; 
+          gap: 16px; /* Increased from 12px for better breathing room */
+          margin-top: 15px; /* Increased from 5px to prevent "sticking" to tech pills */
         }
-
-        .card-overlay-elite {
-           position: absolute;
-           inset: 0;
-           background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
-           z-index: 1;
-        }
-
-        .media-tag-elite {
-          position: absolute;
-          top: 15px; right: 15px;
-          padding: 6px 14px;
-          background: rgba(0,0,0,0.7);
-          backdrop-filter: blur(10px);
-          border-radius: 100px;
-          font-size: 0.6rem;
-          font-weight: 900;
-          color: #fff;
-          z-index: 2;
+        .c-btn {
+          padding: 10px 22px; border-radius: 12px;
+          font-size: 0.75rem; font-weight: 900;
+          display: flex; align-items: center; gap: 8px;
+          transition: 0.3s;
           letter-spacing: 1px;
         }
+        .primary-compact { background: var(--text); color: var(--bg); }
+        .secondary-compact { border: 1px solid var(--glass-border); color: var(--text); padding: 12px; }
+        .primary-compact:hover { transform: translateX(5px); }
+        .secondary-compact:hover { border-color: var(--accent); color: var(--accent); }
 
-        .card-body-elite {
-          padding: 30px;
-          display: flex;
-          flex-direction: column;
-          flex: 1;
+        .cta-footer-compact { display: flex; justify-content: center; margin-top: 50px; }
+        .btn-simple {
+          padding: 16px 36px; border-radius: 100px;
+          display: flex; align-items: center; gap: 12px;
+          font-weight: 900; letter-spacing: 2px; color: var(--text);
+          font-size: 0.85rem; transition: 0.3s;
         }
+        .btn-simple:hover { background: var(--text); color: var(--bg); }
 
-        .card-title-elite {
-          font-size: 1.5rem;
-          font-weight: 800;
-          color: #fff;
-          margin-bottom: 12px;
-          letter-spacing: -0.5px;
-        }
-
-        .card-desc-elite {
-          color: var(--text-secondary);
-          font-size: 0.95rem;
-          line-height: 1.6;
-          margin-bottom: 25px;
-          opacity: 0.8;
-        }
-
-        .tech-stack-elite {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin-bottom: 30px;
-        }
-
-        .tech-pill-elite {
-          padding: 6px 12px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 10px;
-          font-size: 0.7rem;
-          font-weight: 700;
-          color: rgba(255,255,255,0.6);
-        }
-
-        .action-links-elite {
-          margin-top: auto;
-          display: flex;
-          gap: 12px;
-        }
-
-        .btn-elite-link-main {
-          flex: 1.5;
-          padding: 15px;
-          background: #fff;
-          color: #000;
-          border-radius: 16px;
-          font-weight: 800;
-          font-size: 0.9rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          transition: all 0.3s ease;
-        }
-
-        .btn-elite-link-sec {
-          flex: 1;
-          padding: 15px;
-          background: rgba(255,255,255,0.02);
-          color: #fff;
-          border-radius: 16px;
-          border: 1px solid rgba(255,255,255,0.1);
-          font-weight: 700;
-          font-size: 0.85rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          transition: 0.3s ease;
-        }
-
-        .btn-elite-link-main:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 15px 30px rgba(255,255,255,0.2);
-        }
-        .btn-elite-link-sec:hover { background: rgba(255,255,255,0.05); }
-
-        .card-glow-elite {
-           position: absolute;
-           bottom: -50px; right: -50px;
-           width: 150px; height: 150px;
-           filter: blur(80px);
-           opacity: 0;
-           transition: opacity 0.6s;
-        }
-
-        .project-card-elite:hover {
-          transform: translateY(-10px);
-          border-color: rgba(255,255,255,0.12);
-        }
-        .project-card-elite:hover .card-glow-elite { opacity: 0.15; }
-        .project-card-elite:hover .project-img-elite { transform: scale(1.05); }
-
-        @media (max-width: 1150px) { .projects-grid-elite { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) {
-          .projects-grid-elite { grid-template-columns: 1fr; gap: 24px; }
-          .project-card-elite { border-radius: 25px; }
+        @media (max-width: 900px) {
+          .c-card { grid-template-columns: 1fr; height: auto; }
+          .c-visual { height: 220px; }
+          .c-info { padding: 30px; border-left: none; border-top: 1px solid var(--glass-border); }
+          .c-title { font-size: 1.5rem; }
+          .c-desc { -webkit-line-clamp: 3; }
+          .tech-strip { margin-top: 20px; } /* Added space for mobile */
         }
       `}</style>
     </section>

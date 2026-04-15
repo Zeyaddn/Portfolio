@@ -4,85 +4,47 @@ import React from 'react';
 import AnimatedSection from './AnimatedSection';
 
 const stats = [
-  { label: 'Indusry Exp', value: '4+', prefix: 'Year' },
-  { label: 'Completed', value: '30+', prefix: 'Proj' },
-  { label: 'Global', value: '15+', prefix: 'Cli' },
-  { label: 'Solutions', value: '100%', prefix: 'Success' },
+  { label: 'Years of Mastery', value: '04' },
+  { label: 'Projects Delivered', value: '32' },
+  { label: 'Happy Partners', value: '20' },
+  { label: 'Lines of Precision', value: '150k+' },
 ];
 
 export default function Stats() {
   return (
-    <section className="container" style={{ paddingBottom: '120px' }}>
-      <div className="stats-grid-pro">
-        {stats.map((stat, i) => (
-          <AnimatedSection key={stat.label} type="blur-in" delay={i * 100}>
-            <div className="stat-card-pro">
-              <div className="stat-prefix-pro">{stat.prefix}</div>
-              <div className="stat-value-pro text-gradient">{stat.value}</div>
-              <div className="stat-label-pro">{stat.label}</div>
-            </div>
-          </AnimatedSection>
-        ))}
+    <section className="section stats-master">
+      <div className="container">
+        <div className="stats-grid-pro">
+          {stats.map((stat, i) => (
+            <AnimatedSection key={stat.label} type="fade-up" delay={i * 100}>
+              <div className="stat-card-pro">
+                <div className="stat-value-pro">{stat.value}</div>
+                <div className="stat-label-pro">{stat.label}</div>
+                <div className="stat-line-pro" />
+              </div>
+            </AnimatedSection>
+          ))}
+        </div>
       </div>
       <style jsx>{`
+        .stats-master { background: var(--bg); padding: 100px 0; border-top: 1px solid var(--glass-border); }
         .stats-grid-pro {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 20px;
-          background: rgba(255,255,255,0.01);
-          border: 1px solid rgba(255,255,255,0.05);
-          border-radius: 40px;
-          padding: 60px 20px;
-          backdrop-filter: blur(20px);
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 40px;
         }
         
-        .stat-card-pro {
-          text-align: center;
-          position: relative;
-        }
+        .stat-card-pro { text-align: center; position: relative; padding: 20px; }
+        .stat-value-pro { font-size: clamp(3rem, 6vw, 5rem); font-weight: 950; color: var(--text); line-height: 1; margin-bottom: 15px; }
+        .stat-label-pro { font-size: 0.85rem; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
         
-        .stat-card-pro::after {
-          content: '';
-          position: absolute;
-          right: -10px;
-          top: 20%;
-          height: 60%;
-          width: 1px;
-          background: rgba(255,255,255,0.08);
-        }
-        .stat-card-pro:last-child::after { display: none; }
-
-        .stat-prefix-pro {
-           font-size: 0.7rem;
-           font-weight: 800;
-           color: var(--accent-cyan);
-           text-transform: uppercase;
-           letter-spacing: 3px;
-           margin-bottom: 5px;
-           opacity: 0.6;
+        .stat-line-pro {
+          width: 40px; height: 3px; background: var(--text); margin: 25px auto 0;
+          opacity: 0.1; border-radius: 10px;
         }
 
-        .stat-value-pro {
-          font-size: clamp(3rem, 5vw, 4.5rem);
-          font-weight: 950;
-          letter-spacing: -4px;
-          margin-bottom: 5px;
-          line-height: 1;
-        }
-
-        .stat-label-pro {
-          font-size: 0.85rem;
-          font-weight: 800;
-          color: var(--text-secondary);
-          text-transform: uppercase;
-          letter-spacing: 2px;
-          opacity: 0.5;
-        }
-
-        @media (max-width: 900px) {
-          .stats-grid-pro { grid-template-columns: repeat(2, 1fr); gap: 40px; padding: 40px 20px; }
-          .stat-card-pro::after { display: none; }
-          .stat-value-pro { font-size: 3rem; }
+        @media (max-width: 768px) {
+          .stats-grid-pro { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 480px) {
           .stats-grid-pro { grid-template-columns: 1fr; }

@@ -2,154 +2,125 @@
 
 import React from 'react';
 import AnimatedSection from './AnimatedSection';
-import { Box, Code2, Cpu, Globe, Layout, Layers, Terminal, Zap, Sparkles, Palette } from 'lucide-react';
+import { 
+  Globe, Layout, Terminal, Code2, Zap, Palette, Sparkles, Layers, Cpu, Search, Activity
+} from 'lucide-react';
+
+// Custom High-Contrast Next.js SVG Component
+const NextIcon = ({ size = 26 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="64" cy="64" r="64" fill="var(--text)" />
+    <path d="M96 95L52.8 41.5V93H45V35h7.8l38.2 46.5V35h7.8v60z" fill="var(--bg)"/>
+    <path d="M83.1 35H75.3v30.2L83.1 75V35z" fill="var(--bg)"/>
+  </svg>
+);
 
 const skills = [
-  { name: 'HTML5', icon: <Globe size={26} strokeWidth={1.5} />, color: '#E34F26' },
-  { name: 'CSS3', icon: <Layout size={26} strokeWidth={1.5} />, color: '#1572B6' },
-  { name: 'JavaScript', icon: <Terminal size={26} strokeWidth={1.5} />, color: '#F7DF1E' },
-  { name: 'TypeScript', icon: <Terminal size={26} strokeWidth={1.5} />, color: '#3178C6' },
-  { name: 'React.js', icon: <Code2 size={26} strokeWidth={1.5} />, color: '#61DAFB' },
-  { name: 'Next.js', icon: <Zap size={26} strokeWidth={1.5} />, color: '#ffffff' },
-  { name: 'Tailwind CSS', icon: <Palette size={26} strokeWidth={1.5} />, color: '#38B2AC' },
-  { name: 'Framer Motion', icon: <Sparkles size={26} strokeWidth={1.5} />, color: '#ffbd2e' },
-  { name: 'Bootstrap', icon: <Box size={26} strokeWidth={1.5} />, color: '#7952B3' },
-  { name: 'SASS/SCSS', icon: <Layers size={26} strokeWidth={1.5} />, color: '#CC6699' },
-  { name: 'Git & GitHub', icon: <Cpu size={26} strokeWidth={1.5} />, color: '#F05032' },
+  { name: 'React.js', icon: <Code2 size={26} />, color: '#61DAFB', category: 'LIBRARY' },
+  { name: 'Next.js', icon: <NextIcon size={26} />, color: '#ffffff', category: 'FRAMEWORK' },
+  { name: 'TypeScript', icon: <Terminal size={26} />, color: '#3178C6', category: 'LOGIC' },
+  { name: 'Tailwind CSS', icon: <Palette size={26} />, color: '#38BDF8', category: 'DESIGN' },
+  { name: 'SEO Strategy', icon: <Globe size={26} />, color: '#10B981', category: 'MARKETING' },
+  { name: 'Performance', icon: <Activity size={26} />, color: '#F59E0B', category: 'OPTIMIZATION' },
+  { name: 'Bootstrap', icon: <Layout size={26} />, color: '#7952B3', category: 'UI KIT' },
+  { name: 'Search Arch', icon: <Search size={26} />, color: '#6366F1', category: 'SYSTEM' },
+  { name: 'Framer Motion', icon: <Sparkles size={26} />, color: '#FF0055', category: 'MOTION' },
+  { name: 'Git & GitHub', icon: <Cpu size={26} />, color: '#F05032', category: 'VERSION' },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section container">
-      
-      {/* Organized Header: Matching Hero Aesthetic */}
-      <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-        <AnimatedSection type="reveal">
-          <div className="elite-section-badge">TECHNICAL ARSENAL</div>
-        </AnimatedSection>
-        
-        <AnimatedSection type="reveal" delay={200}>
-          <h2 className="elite-section-title">
-            Modern <span className="text-gradient">Capabilities</span>
-          </h2>
-        </AnimatedSection>
-        
-        <AnimatedSection type="fade-up" delay={400}>
-          <p className="elite-section-subtitle">
-            Leveraging a high-tier stack to build scalable, 
-            <span className="text-white"> performance-driven</span> digital solutions.
-          </p>
-        </AnimatedSection>
-      </div>
+    <section id="skills" className="section skills-master-final bg-secondary">
+      <div className="container">
+        <div className="section-header stagger">
+           <span className="section-label">THE ARSENAL</span>
+           <h2 className="section-title">Technological <span className="text-gradient">Core.</span></h2>
+        </div>
 
-      <div className="skills-grid-boutique">
-        {skills.map((skill, i) => (
-          <AnimatedSection 
-            key={skill.name} 
-            type="fade-up" 
-            delay={i * 60}
-          >
-            <div className="glass skill-card-elite" style={{ '--accent': skill.color } as any}>
-              <div className="skill-icon-wrap-elite">
-                {skill.icon}
-                <div className="skill-glow-elite" />
+        <div className="skills-bento-grid-final">
+          {skills.map((skill, i) => (
+            <AnimatedSection key={skill.name} type="fade-up" delay={i * 50}>
+              <div className="skill-tile-final glass-v2">
+                <div className="skill-icon-wrap-final" style={{ background: `${skill.color}15`, color: skill.color }}>
+                   {skill.icon}
+                </div>
+                <div className="skill-info-wrap-final">
+                   <div className="skill-cat-final">{skill.category}</div>
+                   <span className="skill-name-final">{skill.name}</span>
+                </div>
+                <div className="skill-accent-final" style={{ background: skill.color }} />
               </div>
-              <h3 className="skill-name-elite">{skill.name}</h3>
-            </div>
-          </AnimatedSection>
-        ))}
+            </AnimatedSection>
+          ))}
+        </div>
       </div>
 
       <style jsx>{`
-        .elite-section-badge {
-          display: inline-block;
-          padding: 8px 20px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 100px;
-          color: var(--accent-cyan);
-          font-size: 0.65rem;
-          font-weight: 800;
-          letter-spacing: 4px;
-          margin-bottom: 24px;
-          text-transform: uppercase;
-        }
+        .bg-secondary { background: var(--bg-secondary); }
+        .skills-master-final { position: relative; }
+        
+        .section-header { margin-bottom: 80px; }
+        .section-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 4px; color: var(--accent); display: block; margin-bottom: 15px; }
+        .section-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: var(--text); }
 
-        .elite-section-title {
-          font-size: clamp(2.5rem, 6vw, 4rem);
-          font-weight: 800;
-          letter-spacing: -2px;
-          color: #fff;
-          margin-bottom: 20px;
-          line-height: 1;
-        }
-
-        .elite-section-subtitle {
-          color: var(--text-secondary);
-          font-size: 1.15rem;
-          max-width: 600px;
-          margin: 0 auto;
-          line-height: 1.6;
-          font-weight: 400;
-        }
-        .text-white { color: #fff; font-weight: 600; }
-
-        .skills-grid-boutique {
+        .skills-bento-grid-final {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-          gap: 24px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
         }
 
-        .skill-card-elite {
-          padding: 40px 24px;
-          border-radius: 30px;
+        .skill-tile-final {
+          position: relative;
           display: flex;
-          flex-direction: column;
           align-items: center;
           gap: 20px;
-          background: rgba(255,255,255,0.015);
-          border: 1px solid rgba(255,255,255,0.05);
-          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          cursor: pointer;
+          padding: 30px;
+          border-radius: 20px;
+          transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          overflow: hidden;
+          background: var(--glass-bg);
+          border: 1px solid var(--glass-border);
+        }
+        .skill-tile-final:hover {
+          transform: translateY(-5px);
+          background: var(--bg);
+          box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+          border-color: var(--accent);
         }
 
-        .skill-icon-wrap-elite {
-          position: relative;
-          color: var(--accent);
-          transition: transform 0.4s;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .skill-icon-wrap-final {
+          width: 55px; height: 55px;
+          border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+          flex-shrink: 0;
+          z-index: 2;
+          transition: 0.3s;
+        }
+        .skill-tile-final:hover .skill-icon-wrap-final {
+          transform: scale(1.1) rotate(5deg);
         }
 
-        .skill-glow-elite {
+        .skill-info-wrap-final { z-index: 2; }
+        .skill-cat-final { font-size: 0.6rem; font-weight: 950; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 4px; opacity: 0.4; }
+        .skill-name-final { font-size: 1.2rem; font-weight: 900; color: var(--text); display: block; }
+
+        .skill-accent-final {
           position: absolute;
-          inset: -15px;
-          background: var(--accent);
-          filter: blur(25px);
-          opacity: 0.05;
-          transition: opacity 0.4s;
+          bottom: -50px; right: -50px;
+          width: 120px; height: 120px;
+          filter: blur(60px);
+          opacity: 0;
+          transition: 0.5s;
+          pointer-events: none;
         }
+        .skill-tile-final:hover .skill-accent-final { opacity: 0.12; }
 
-        .skill-name-elite {
-          font-size: 1.15rem;
-          font-weight: 700;
-          color: #fff;
-          letter-spacing: -0.5px;
-          margin: 0;
+        @media (max-width: 1024px) {
+          .skills-bento-grid-final { grid-template-columns: repeat(2, 1fr); }
         }
-
-        .skill-card-elite:hover {
-          transform: translateY(-8px);
-          background: rgba(255,255,255,0.04);
-          border-color: rgba(255,255,255,0.15);
-        }
-        .skill-card-elite:hover .skill-icon-wrap-elite { transform: scale(1.1) rotate(5deg); }
-        .skill-card-elite:hover .skill-glow-elite { opacity: 0.2; }
-
-        @media (max-width: 640px) {
-          .skills-grid-boutique { grid-template-columns: 1fr 1fr; gap: 16px; }
-          .skill-card-elite { padding: 30px 20px; }
+        @media (max-width: 768px) {
+          .skills-bento-grid-final { grid-template-columns: 1fr; }
+          .skill-tile-final { padding: 25px; }
         }
       `}</style>
     </section>

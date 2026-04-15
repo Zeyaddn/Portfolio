@@ -72,15 +72,18 @@ export default function AnimatedSection({
         .motion-section {
           opacity: 0;
           will-change: transform, opacity, filter;
-          transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                      opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                      filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+          backface-visibility: hidden;
+          contain: paint;
         }
 
-        .motion-fade-up { transform: translateY(40px); }
-        .motion-blur-in { transform: scale(0.95); filter: blur(15px); }
-        .motion-slide-in-right { transform: translateX(60px); }
-        .motion-zoom-in { transform: scale(0.92); }
+        .motion-fade-up { transform: translateY(15px); }
+        .motion-blur-in { transform: scale(0.98); filter: blur(10px); }
+        .motion-slide-in-right { transform: translateX(40px); }
+        .motion-zoom-in { transform: scale(0.95); }
         
-        /* Studio Reveal Mask Effects */
         .motion-reveal { 
           opacity: 1; 
           overflow: hidden; 
@@ -89,12 +92,11 @@ export default function AnimatedSection({
         .motion-reveal .reveal-inner {
           transform: translateY(105%);
           transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-          will-change: transform;
         }
 
         .motion-section.is-visible {
           opacity: 1;
-          transform: translate(0) scale(1);
+          transform: translate3d(0, 0, 0) scale(1);
           filter: blur(0);
         }
         
