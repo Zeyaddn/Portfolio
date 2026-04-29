@@ -27,15 +27,25 @@ export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let ticking = false;
+
     const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const { clientX, clientY } = e;
-      const x = (clientX - window.innerWidth / 2) / 60;
-      const y = (clientY - window.innerHeight / 2) / 60;
-      
-      containerRef.current.style.setProperty('--mx', `${x}px`);
-      containerRef.current.style.setProperty('--my', `${y}px`);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (containerRef.current) {
+            const { clientX, clientY } = e;
+            const x = (clientX - window.innerWidth / 2) / 60;
+            const y = (clientY - window.innerHeight / 2) / 60;
+            
+            containerRef.current.style.setProperty('--mx', `${x}px`);
+            containerRef.current.style.setProperty('--my', `${y}px`);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
@@ -121,7 +131,7 @@ export default function Hero() {
           justify-content: center;
           position: relative;
           overflow: hidden;
-          background: var(--bg);
+          background: transparent;
           padding-top: 140px; /* Increased padding to avoid sticking to Navbar */
           text-align: center;
         }
@@ -131,10 +141,10 @@ export default function Hero() {
         .grid-parallax-v3 {
           position: absolute; inset: -15%;
           background-image: 
-            linear-gradient(rgba(var(--accent-rgb), 0.08) 1.5px, transparent 1.5px),
-            linear-gradient(90deg, rgba(var(--accent-rgb), 0.08) 1.5px, transparent 1.5px);
-          background-size: 100px 100px;
-          mask-image: radial-gradient(circle at center, black, transparent 75%);
+            linear-gradient(rgba(var(--accent-rgb), 0.15) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(var(--accent-rgb), 0.15) 1px, transparent 1px);
+          background-size: 80px 80px;
+          mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
           transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           will-change: transform;
         }
@@ -142,7 +152,9 @@ export default function Hero() {
         .glow-central-v3 {
           position: absolute;
           inset: 0;
-          background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.15) 0%, transparent 60%);
+          background:
+            radial-gradient(circle at 50% 45%, rgba(6,182,212,0.3) 0%, transparent 50%),
+            radial-gradient(circle at 55% 55%, rgba(139,92,246,0.18) 0%, transparent 45%);
         }
 
         .floating-icons-v3 { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

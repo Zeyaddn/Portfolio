@@ -4,30 +4,16 @@ import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Zap, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    document.documentElement.setAttribute('data-theme', 'dark');
 
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
@@ -48,16 +34,10 @@ export default function Navbar() {
           {navLinks.map(link => (
             <a key={link.name} href={link.href} className="nav-link-item">{link.name}</a>
           ))}
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <a href="#contact" className="nav-cta-btn">LET'S TALK</a>
+          <a href="#contact" className="nav-cta-btn">LET&apos;S TALK</a>
         </div>
 
         <div className="nav-mobile-trigger">
-           <button className="theme-toggle" onClick={toggleTheme} style={{ marginRight: '15px' }} aria-label="Toggle Theme">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
           <button onClick={() => setMobileMenu(!mobileMenu)} className="menu-btn" aria-label={mobileMenu ? "Close Menu" : "Open Menu"}>
             {mobileMenu ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -66,15 +46,18 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileMenu && (
-        <div className="mobile-overlay glass">
-           <div className="mobile-links">
-             {navLinks.map(link => (
-                <a key={link.name} href={link.href} onClick={() => setMobileMenu(false)} className="mobile-link">
-                  {link.name}
-                </a>
-             ))}
-             <a href="#contact" onClick={() => setMobileMenu(false)} className="mobile-cta">START PROJECT</a>
-           </div>
+        <div className="mobile-overlay">
+          <button className="mobile-close-btn" onClick={() => setMobileMenu(false)}>
+            <X size={32} />
+          </button>
+          <div className="mobile-links">
+            {navLinks.map(link => (
+              <a key={link.name} href={link.href} onClick={() => setMobileMenu(false)} className="mobile-link">
+                {link.name}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setMobileMenu(false)} className="mobile-cta">START PROJECT</a>
+          </div>
         </div>
       )}
 
@@ -158,15 +141,53 @@ export default function Navbar() {
         .mobile-overlay {
           position: fixed;
           inset: 0;
-          z-index: 999;
+          z-index: 2000;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding-top: 80px;
+          background: var(--bg);
+          padding: 80px 20px;
+          height: 100vh;
+          width: 100vw;
         }
-        .mobile-links { display: flex; flex-direction: column; align-items: center; gap: 30px; }
-        .mobile-link { font-size: 2rem; font-weight: 900; color: var(--text); text-transform: uppercase; }
-        .mobile-cta { padding: 20px 40px; background: var(--accent); color: #000; border-radius: 100px; font-weight: 950; }
+        .mobile-close-btn {
+          position: absolute;
+          top: 30px;
+          right: 30px;
+          background: none;
+          border: none;
+          color: var(--text);
+          cursor: pointer;
+          width: 50px;
+          height: 50px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--glass-border);
+          border-radius: 50%;
+        }
+        .mobile-links { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; }
+        .mobile-link { 
+          font-size: 2rem; 
+          font-weight: 950; 
+          color: var(--text); 
+          text-transform: uppercase; 
+          letter-spacing: -1px;
+          transition: 0.3s;
+        }
+        .mobile-link:hover { color: var(--accent); transform: scale(1.1); }
+        .mobile-cta { 
+          margin-top: 20px;
+          padding: 20px 40px; 
+          background: var(--text); 
+          color: var(--bg); 
+          border-radius: 100px; 
+          font-weight: 950; 
+          text-transform: uppercase;
+          width: 100%;
+          max-width: 300px;
+          text-align: center;
+        }
 
         @media (max-width: 900px) {
           .nav-desktop { display: none; }

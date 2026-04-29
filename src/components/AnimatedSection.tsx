@@ -60,7 +60,7 @@ export default function AnimatedSection({
     <div 
       ref={domRef} 
       className={`motion-section motion-${type} ${isVisible ? 'is-visible' : ''} ${className}`} 
-      style={{ ...style, transitionDelay } as any}
+      style={{ ...style, transitionDelay } as React.CSSProperties}
     >
       {type === 'reveal' ? (
         <div className="reveal-inner">

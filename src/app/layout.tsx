@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   description: "Boutique digital experiences and high-performance engineering.",
 };
 
+import dynamic from 'next/dynamic';
+
+const Background3D = dynamic(() => import('../components/Background3D'));
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -37,6 +41,7 @@ export default function RootLayout({
       <body className="antialiased">
         <div className="noise-layer" />
         <Providers>
+          <Background3D />
           <PageLoader />
           <CustomCursor />
           {children}

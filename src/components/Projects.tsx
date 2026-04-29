@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import AnimatedSection from './AnimatedSection';
 import { 
-  ExternalLink, Link as LinkIcon, Plus, CheckCircle2, 
+  ExternalLink, Link as LinkIcon, Plus, 
   Code2, Zap, Terminal, Palette, Globe, Cpu 
 } from 'lucide-react';
 
@@ -13,7 +13,7 @@ const projectList = [
     title: "Saudi Educational LXP",
     category: "LMS / ED-TECH",
     desc: "A high-performance interactive LMS for a leading Saudi university. Features SCORM 2004 compliance, dual dashboards, and RTL design for 200+ concurrent users.",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=75&w=800",
     link: "https://courses-sity.vercel.app/",
     github: "#",
     color: "#10b981",
@@ -27,7 +27,7 @@ const projectList = [
     title: "FinTech Pro Dashboard",
     category: "FINANCIAL SYSTEMS",
     desc: "Professional financial portal with real-time balance tracking, global transfers, and virtual card management. Optimized for 100% reliability and smooth UX.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=75&w=800",
     link: "https://fin-tech-money.vercel.app/",
     github: "#",
     color: "#3b82f6",
@@ -41,7 +41,7 @@ const projectList = [
     title: "Travel Sphere",
     category: "CREATIVE EXPERIENCE",
     desc: "A cinematic immersion into global travel discovery. Built with React core principles for ultra-smooth state management and visual fidelity.",
-    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=75&w=800",
     link: "https://zeyaddn.github.io/TravelSphere/",
     github: "https://github.com/zeyaddn/TravelSphere",
     color: "#06b6d4",
@@ -66,20 +66,19 @@ export default function Projects() {
           {projectList.map((project, i) => (
             <AnimatedSection key={project.title} type="fade-up" delay={i * 100}>
               <div className="c-card glass">
-                 {/* Compact Image */}
                  <div className="c-visual">
                      <Image 
                        src={project.image} 
                        alt={`Project Thumbnail: ${project.title}`} 
                        fill 
                        priority={i === 0}
+                       quality={85}
                        className="c-img"
                        sizes="(max-width: 768px) 100vw, 320px"
                      />
                     <div className="c-overlay" />
                  </div>
 
-                 {/* Compact Content */}
                  <div className="c-info">
                     <div className="c-top">
                        <span className="c-tag" style={{ color: project.color }}>{project.category}</span>
@@ -145,7 +144,7 @@ export default function Projects() {
           border-color: var(--accent);
         }
 
-        .c-visual { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+        .c-visual { position: relative; overflow: hidden; background: #000; height: 100%; }
         .c-img { object-fit: cover; opacity: 0.8; transition: 1s; }
         .c-card:hover .c-img { opacity: 1; transform: scale(1.04); }
         .c-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(0,0,0,0.2)); }

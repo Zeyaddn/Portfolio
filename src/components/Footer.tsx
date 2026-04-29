@@ -58,7 +58,7 @@ export default function Footer() {
 
       <style jsx>{`
         .footer-master {
-          background: var(--bg);
+          background: transparent;
           padding: 100px 0 60px;
           border-top: 1px solid var(--glass-border);
           position: relative;

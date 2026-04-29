@@ -130,7 +130,7 @@ export default function Contact() {
       </div>
 
       <style jsx>{`
-        .contact-master-v3 { background: var(--bg); position: relative; }
+        .contact-master-v3 { background: transparent; position: relative; }
         
         .contact-layout-split {
           display: grid;
@@ -163,6 +163,9 @@ export default function Contact() {
           font-size: 1rem;
           outline: none;
           transition: 0.3s;
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
         }
         input:focus, textarea:focus { border-color: var(--accent); background: var(--bg); }
 

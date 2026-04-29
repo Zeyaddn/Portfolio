@@ -3,10 +3,9 @@
 import React from 'react';
 import AnimatedSection from './AnimatedSection';
 import { 
-  Globe, Layout, Terminal, Code2, Zap, Palette, Sparkles, Layers, Cpu, Search, Activity
+  Globe, Layout, Terminal, Code2, Palette, Sparkles, Cpu, Search, Activity
 } from 'lucide-react';
 
-// Custom High-Contrast Next.js SVG Component
 const NextIcon = ({ size = 26 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="64" cy="64" r="64" fill="var(--text)" />
